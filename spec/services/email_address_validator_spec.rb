@@ -60,4 +60,24 @@ RSpec.describe DiscourseIndisposableEmail::EmailAddressValidator do
 
     expect(SiteSetting.blocked_email_domains.split("|")).to include("deny.test")
   end
+
+  it "does not update settings for bad reputation" do
+    SiteSetting.indisposable_email_update_blocked_domains = true
+    SiteSetting.indisposable_email_reject_bad_reputation = true
+
+    cls =
+      Class.new(described_class) do
+        def retrieve_status(domain)
+          :bad_reputation
+        end
+      end
+    validator = cls.new
+
+    result = validator.allowed_address?("foo@spammer.test")
+    expect(result).to eq(:bad_reputation)
+
+    expect(SiteSetting.blocked_email_domains.split("|")).not_to include(
+      "spammer.test"
+    )
+  end
 end

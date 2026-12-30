@@ -29,10 +29,10 @@ module DiscourseIndisposableEmail
     def domain_status?(domain)
       key = create_cache_key(domain)
       cached = (Discourse.cache.read(key) || "unknown").to_sym
-      return cached if cached == :allow || cached == :deny
+      return cached if cacheable_status?(cached)
 
       value = retrieve_status(domain)
-      if value != :failure
+      if cacheable_status?(value)
         update_cache(key, value)
         update_site_settings(domain) if value == :deny
       end
@@ -43,11 +43,15 @@ module DiscourseIndisposableEmail
       "DIE::#{domain.downcase}"
     end
 
+    def cacheable_status?(status)
+      status == :allow || status == :deny || status == :bad_reputation
+    end
+
     def update_cache(key, status)
-      if status == :deny
-        ttl = SiteSetting.indisposable_email_deny_cache
-      else
+      if status == :allow
         ttl = SiteSetting.indisposable_email_allow_cache
+      else
+        ttl = SiteSetting.indisposable_email_deny_cache
       end
       Discourse.cache.write(key, status) if ttl > 0
     end

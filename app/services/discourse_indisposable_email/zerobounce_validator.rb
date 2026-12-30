@@ -38,7 +38,12 @@ module DiscourseIndisposableEmail
         return :failure
       end
 
-      json["sub_status"] == "disposable" ? :deny : :allow
+      return :deny if json["sub_status"] == "disposable"
+      if SiteSetting.indisposable_email_reject_bad_reputation &&
+           json["sub_status"] == "toxic"
+        return :bad_reputation
+      end
+      :allow
     rescue StandardError => error
       Rails.logger.warn(
         "Communication failure with zerobounce. #{error.message}"

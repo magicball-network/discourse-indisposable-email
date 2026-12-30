@@ -14,3 +14,7 @@ en:
     indisposable_email_qev_key: API key for <a href="https://quickemailverification.com" target="_blank">QuickEmailVerification</a>.
     indisposable_email_verifymail_key: API key for <a href="https://verifymail.io" target="_blank">Verifymail.io</a>.
     indisposable_email_zerobounce_key: API key for <a href="https://www.zerobounce.net" target="_blank">ZeroBounce</a>.
+    indisposable_email_reject_bad_reputation: 
+      Also reject domains with a bad reputation, if the used service provides such information.
+      See the plugin's Discourse Meta topic for more information.
+      Domains with bad reputation are not added to the blocked email setting.

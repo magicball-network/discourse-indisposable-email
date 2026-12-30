@@ -32,7 +32,11 @@ module DiscourseIndisposableEmail
 
       @backoff_until = Time.now + 1.second
 
-      json["disposable"] ? :deny : :allow
+      return :deny if json["disposable"]
+      if SiteSetting.indisposable_email_reject_bad_reputation && json["spam"]
+        return :bad_reputation
+      end
+      :allow
     rescue StandardError => error
       Rails.logger.warn(
         "Communication failure with usercheck. #{error.message}"

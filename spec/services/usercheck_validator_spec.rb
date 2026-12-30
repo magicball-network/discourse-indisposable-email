@@ -53,4 +53,19 @@ RSpec.describe DiscourseIndisposableEmail::UsercheckValidator do
     result = validator.retrieve_status("nojson.test")
     expect(result).to be(:failure)
   end
+
+  it "rejects bad reputation" do
+    stub_request(:get, "https://api.usercheck.com/domain/spammer.test").with(
+      headers: {
+        authorization: "Bearer test"
+      }
+    ).to_return(status: 200, body: die_file_fixture("usercheck-badrep.json"))
+
+    result = validator.retrieve_status("spammer.test")
+    expect(result).to be(:allow)
+
+    SiteSetting.indisposable_email_reject_bad_reputation = true
+    result = validator.retrieve_status("spammer.test")
+    expect(result).to be(:bad_reputation)
+  end
 end

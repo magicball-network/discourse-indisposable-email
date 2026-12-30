@@ -27,3 +27,5 @@ discourse_indisposable_email:
   indisposable_email_deny_cache:
     default: 168
     min: 0
+  indisposable_email_reject_bad_reputation:
+    default: false

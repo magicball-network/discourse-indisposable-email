@@ -61,4 +61,20 @@ RSpec.describe DiscourseIndisposableEmail::ZerobounceValidator do
     result = validator.retrieve_status("nojson.test")
     expect(result).to be(:failure)
   end
+
+  it "resolves a disposable domain" do
+    stub_request(:get, "https://api-eu.zerobounce.net/v2/validate").with(
+      query: {
+        email: "example@spammer.test",
+        api_key: "test"
+      }
+    ).to_return(status: 200, body: die_file_fixture("zerobounce-badrep.json"))
+
+    result = validator.retrieve_status("spammer.test")
+    expect(result).to be(:allow)
+
+    SiteSetting.indisposable_email_reject_bad_reputation = true
+    result = validator.retrieve_status("spammer.test")
+    expect(result).to be(:bad_reputation)
+  end
 end
