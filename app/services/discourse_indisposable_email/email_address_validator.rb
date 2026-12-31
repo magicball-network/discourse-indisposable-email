@@ -50,8 +50,12 @@ module DiscourseIndisposableEmail
     def update_cache(key, status)
       if status == :allow
         ttl = SiteSetting.indisposable_email_allow_cache
-      else
+      elsif status == :bad_reputation
+        ttl = SiteSetting.indisposable_email_bad_reputation_cache
+      elsif status == :deny
         ttl = SiteSetting.indisposable_email_deny_cache
+      else
+        return
       end
       Discourse.cache.write(key, status) if ttl > 0
     end

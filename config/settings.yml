@@ -32,3 +32,6 @@ discourse_indisposable_email:
     min: 0
   indisposable_email_reject_bad_reputation:
     default: false
+  indisposable_email_bad_reputation_cache:
+    default: 24
+    min: 0

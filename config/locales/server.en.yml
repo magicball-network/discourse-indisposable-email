@@ -19,3 +19,4 @@ en:
       Also reject domains with a bad reputation, if the used service provides such information.
       See the plugin's Discourse Meta topic for more information.
       Domains with bad reputation are not added to the blocked email setting.
+    indisposable_email_bad_reputation_cache: Hours to cache the the result of a domain's bad reputation.
