@@ -8,7 +8,8 @@ module DiscourseIndisposableEmail
       MailsacValidator.new,
       QuickemailverificationValidator.new,
       VerifymailValidator.new,
-      ZerobounceValidator.new
+      ZerobounceValidator.new,
+      RocketverifierValidator.new
     ]
 
     def self.allowed?(email)
