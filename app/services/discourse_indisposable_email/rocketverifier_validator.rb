@@ -35,14 +35,13 @@ module DiscourseIndisposableEmail
       @backoff_until = Time.now + 1.second
 
       return :deny if json["sub_status"] == "disposable"
-      if SiteSetting.indisposable_email_reject_bad_reputation &&
-           json["sub_status"] == "blocked"
+      if reject_bad_reputation? && json["sub_status"] == "blocked"
         return :bad_reputation
       end
       :allow
     rescue StandardError => error
       Rails.logger.warn(
-        "Communication failure with usercheck. #{error.message}"
+        "Communication failure with rocketverifier. #{error.message}"
       )
       :failure
     end

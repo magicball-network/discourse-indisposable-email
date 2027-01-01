@@ -33,9 +33,7 @@ module DiscourseIndisposableEmail
       @backoff_until = Time.now + 1.second
 
       return :deny if json["disposable"]
-      if SiteSetting.indisposable_email_reject_bad_reputation && json["spam"]
-        return :bad_reputation
-      end
+      return :bad_reputation if reject_bad_reputation? && json["spam"]
       :allow
     rescue StandardError => error
       Rails.logger.warn(

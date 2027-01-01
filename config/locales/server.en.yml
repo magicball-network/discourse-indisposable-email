@@ -16,7 +16,7 @@ en:
     indisposable_email_zerobounce_key: API key for <a href="https://www.zerobounce.net" target="_blank">ZeroBounce</a>.
     indisposable_email_rocketverifier_key: API key for <a href="https://www.rocketverifier.com" target="_blank">RocketVerifier</a>.
     indisposable_email_reject_bad_reputation: 
-      Also reject domains with a bad reputation, if the used service provides such information.
+      Also reject domains with a bad reputation for these services.
       See the plugin's Discourse Meta topic for more information.
       Domains with bad reputation are not added to the blocked email setting.
     indisposable_email_bad_reputation_cache: Hours to cache the the result of a domain's bad reputation.

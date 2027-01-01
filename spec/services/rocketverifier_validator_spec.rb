@@ -102,7 +102,8 @@ RSpec.describe DiscourseIndisposableEmail::RocketverifierValidator do
     result = validator.retrieve_status("sandbox.rocketverifier.com")
     expect(result).to be(:allow)
 
-    SiteSetting.indisposable_email_reject_bad_reputation = true
+    SiteSetting.indisposable_email_reject_bad_reputation =
+      validator.validator_id
     result = validator.retrieve_status("sandbox.rocketverifier.com")
     expect(result).to be(:bad_reputation)
   end

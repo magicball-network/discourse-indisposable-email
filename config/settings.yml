@@ -31,7 +31,14 @@ discourse_indisposable_email:
     default: 168
     min: 0
   indisposable_email_reject_bad_reputation:
-    default: false
+    type: list
+    default: ""
+    allow_any: false
+    list_type: compact
+    choices:
+      - usercheck
+      - rocketverifier
+      - zerobounce
   indisposable_email_bad_reputation_cache:
     default: 24
     min: 0

@@ -39,8 +39,7 @@ module DiscourseIndisposableEmail
       end
 
       return :deny if json["sub_status"] == "disposable"
-      if SiteSetting.indisposable_email_reject_bad_reputation &&
-           json["sub_status"] == "toxic"
+      if reject_bad_reputation? && json["sub_status"] == "toxic"
         return :bad_reputation
       end
       :allow

@@ -73,7 +73,8 @@ RSpec.describe DiscourseIndisposableEmail::ZerobounceValidator do
     result = validator.retrieve_status("spammer.test")
     expect(result).to be(:allow)
 
-    SiteSetting.indisposable_email_reject_bad_reputation = true
+    SiteSetting.indisposable_email_reject_bad_reputation =
+      validator.validator_id
     result = validator.retrieve_status("spammer.test")
     expect(result).to be(:bad_reputation)
   end

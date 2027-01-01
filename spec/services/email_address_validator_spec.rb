@@ -117,15 +117,21 @@ RSpec.describe DiscourseIndisposableEmail::EmailAddressValidator do
 
   it "does not update settings for bad reputation" do
     SiteSetting.indisposable_email_update_blocked_domains = true
-    SiteSetting.indisposable_email_reject_bad_reputation = true
 
     cls =
       Class.new(described_class) do
         def retrieve_status(domain)
           :bad_reputation
         end
+
+        def validator_id
+          # Needed for the config value
+          "usercheck"
+        end
       end
     validator = cls.new
+    SiteSetting.indisposable_email_reject_bad_reputation =
+      validator.validator_id
 
     result = validator.allowed_address?("foo@spammer.test")
     expect(result).to eq(:bad_reputation)

@@ -77,5 +77,12 @@ module DiscourseIndisposableEmail
         "Communication failure with #{self.validator_id}. Response code: #{response.code}"
       )
     end
+
+    def reject_bad_reputation?
+      SiteSetting
+        .indisposable_email_reject_bad_reputation
+        .split("|")
+        .include?(validator_id)
+    end
   end
 end
