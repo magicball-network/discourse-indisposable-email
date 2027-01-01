@@ -44,6 +44,60 @@ RSpec.describe DiscourseIndisposableEmail::EmailAddressValidator do
     )
   end
 
+  it "persists the cache on deny" do
+    allow(Discourse.cache).to receive(:write)
+
+    cls =
+      Class.new(described_class) do
+        def retrieve_status(domain)
+          :deny
+        end
+      end
+    validator = cls.new
+
+    result = validator.allowed_address?("foo@deny.test")
+    expect(result).to eq(:deny)
+    expect(Discourse.cache).to have_received(:write).with(
+      "DIE::deny.test",
+      :deny
+    )
+  end
+
+  it "persists the cache on bad_reputation" do
+    allow(Discourse.cache).to receive(:write)
+
+    cls =
+      Class.new(described_class) do
+        def retrieve_status(domain)
+          :bad_reputation
+        end
+      end
+    validator = cls.new
+
+    result = validator.allowed_address?("foo@bad-reputation.test")
+    expect(result).to eq(:bad_reputation)
+    expect(Discourse.cache).to have_received(:write).with(
+      "DIE::bad-reputation.test",
+      :bad_reputation
+    )
+  end
+
+  it "does not persists the cache on unsupported status" do
+    allow(Discourse.cache).to receive(:write)
+
+    cls =
+      Class.new(described_class) do
+        def retrieve_status(domain)
+          :foo_bar_quux
+        end
+      end
+    validator = cls.new
+
+    result = validator.allowed_address?("foo@unknown.test")
+    expect(result).to eq(:foo_bar_quux)
+    expect(Discourse.cache).to_not have_received(:write)
+  end
+
   it "updates the settings for a block domain" do
     SiteSetting.indisposable_email_update_blocked_domains = true
 
@@ -59,5 +113,31 @@ RSpec.describe DiscourseIndisposableEmail::EmailAddressValidator do
     expect(result).to eq(:deny)
 
     expect(SiteSetting.blocked_email_domains.split("|")).to include("deny.test")
+  end
+
+  it "does not update settings for bad reputation" do
+    SiteSetting.indisposable_email_update_blocked_domains = true
+
+    cls =
+      Class.new(described_class) do
+        def retrieve_status(domain)
+          :bad_reputation
+        end
+
+        def validator_id
+          # Needed for the config value
+          "usercheck"
+        end
+      end
+    validator = cls.new
+    SiteSetting.indisposable_email_reject_bad_reputation =
+      validator.validator_id
+
+    result = validator.allowed_address?("foo@spammer.test")
+    expect(result).to eq(:bad_reputation)
+
+    expect(SiteSetting.blocked_email_domains.split("|")).not_to include(
+      "spammer.test"
+    )
   end
 end

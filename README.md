@@ -11,6 +11,7 @@ The following online services are supported:
 - [QuickEmailVerification](https://quickemailverification.com)
 - [Verifymail](https://verifymail.io)
 - [Zerobounce](https://www.zerobounce.net)
+- [RocketVerifier](https://www.rocketverifier.com)
 
 For more information check the [discussion on Discourse Meta](https://meta.discourse.org/t/396730).
 

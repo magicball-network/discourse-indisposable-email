@@ -1,0 +1,18 @@
+{
+  "status": 200,
+  "domain": "spammer.test",
+  "domain_age_in_days": 88,
+  "mx": true,
+  "mx_records": [
+    {
+      "hostname": "smtp.spammer.test",
+      "priority": 10
+    }
+  ],
+  "mx_providers": [],
+  "disposable": false,
+  "public_domain": false,
+  "relay_domain": false,
+  "spam": true,
+  "did_you_mean": null
+}

@@ -1,0 +1,58 @@
+{
+  "email": "disposable@sandbox.rocketverifier.com",
+  "status": "undeliverable",
+  "reason": "disposable_email",
+  "domain": {
+    "name": "sandbox.rocketverifier.com",
+    "acceptAll": "no",
+    "disposable": "yes",
+    "free": "no",
+    "acceptAllConfidence": null,
+    "acceptAllVerdict": null
+  },
+  "account": {
+    "role": "no",
+    "disabled": "unknown",
+    "fullMailbox": "unknown"
+  },
+  "dns": {
+    "type": "MX",
+    "record": "mx.sandbox.rocketverifier.com"
+  },
+  "provider": "sandbox.rocketverifier.com",
+  "score": 10,
+  "authentication_score": 80,
+  "deliverability_tier": "unknown",
+  "toxic": "no",
+  "abuse": "no",
+  "spam_trap": "no",
+  "did_you_mean": null,
+  "sub_status": "disposable",
+  "catch_all_verdict": null,
+  "verified_at": "2026-12-31T07:51:48.579853+00:00",
+  "activity": null,
+  "smtp_provider": "custom",
+  "gateway": null,
+  "mx_found": true,
+  "mx_record": "mx.sandbox.rocketverifier.com",
+  "catch_all": null,
+  "retry_after": null,
+  "verdict_source": "list",
+  "engine_version": "2.2",
+  "evidence": null,
+  "mx_records": [
+    "mx.sandbox.rocketverifier.com"
+  ],
+  "smtp": null,
+  "domain_age_days": 3650,
+  "recheck": null,
+  "action": "remove",
+  "action_reason": "A temporary inbox that expires soon after it is created.",
+  "is_privacy_relay": false,
+  "is_alias": false,
+  "is_agent_inbox": false,
+  "canonical_email": "disposable@sandbox.rocketverifier.com",
+  "processing_time_ms": null,
+  "credits_charged": 0,
+  "credits_remaining": null
+}
